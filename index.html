@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="kaa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef4ff">
+  <meta name="description" content="2X CHALLENGE — Learn trading discipline and risk management through seven stages.">
+  <title>2X CHALLENGE</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="2X CHALLENGE home"><span class="brand-mark">2X</span><span>CHALLENGE</span></a>
+    <nav class="top-actions">
+      <select id="language" aria-label="Language">
+        <option value="kaa">ҚҚ · Qaraqalpaq</option>
+        <option value="ru">РУ · Русский</option>
+        <option value="uz">UZ · O‘zbekcha</option>
+      </select>
+      <button id="loginOpen" class="button button-outline" data-i18n="login">Кириў</button>
+      <button id="registerOpen" class="button button-primary" data-i18n="register">Тіркелiw</button>
+      <button id="logoutBtn" class="button button-outline hidden" data-i18n="logout">Шығыў</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span><span data-i18n="platform">TRADING SKILLS PLATFORM</span></div>
+        <h1><span data-i18n="heroLine1">ӨЗИҢДИ ЖЕҢ.</span><br><span class="gradient-text" data-i18n="heroLine2">ТӘЎЕКЕЛШИЛИКТИ БАСҚАР.</span></h1>
+        <p data-i18n="heroText">7 есик. 7 сынақ. Бир мақсет — тәртипли трейдинг.</p>
+        <div class="hero-buttons">
+          <button id="startBtn" class="button button-primary button-large" data-i18n="start">Баслаў</button>
+          <a class="button button-glass button-large" href="#doors" data-i18n="explore">Есиклерди көриў</a>
+        </div>
+        <p class="disclaimer" data-i18n="disclaimer">Бул оқыў платформасы. Пайдаға кепиллик бермейди.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-card card-main"><span class="mini-label">YOUR JOURNEY</span><strong>2<span>X</span></strong><span class="mini-label">DISCIPLINE · RISK · SKILL</span></div>
+        <div class="floating-chip chip-one">↗ <span data-i18n="progress">Прогресс</span></div>
+        <div class="floating-chip chip-two">✓ <span data-i18n="discipline">Тәртип</span></div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="dashboard">
+      <div class="section-heading">
+        <div><span class="eyebrow" data-i18n="personalSpace">PERSONAL SPACE</span><h2 data-i18n="dashboard">Жеке кабинет</h2></div>
+        <span id="accountStatus" class="status-pill" data-i18n="guestMode">Қонақ режимі</span>
+      </div>
+      <div class="dashboard-grid">
+        <article class="stat-card balance-card">
+          <span class="stat-label" data-i18n="startingCapital">Басланғыш капитал</span>
+          <div class="balance-line"><span>$</span><input id="depositInput" type="number" min="1" step="0.01" value="1000" aria-label="Starting deposit"><button id="saveDeposit" class="icon-button" title="Save">✓</button></div>
+          <small data-i18n="capitalHint">Мысал ушын. Бул кирис кепиллиги емес.</small>
+        </article>
+        <article class="stat-card"><span class="stat-label" data-i18n="doorsPassed">Өтилген есиклер</span><strong class="stat-number" id="doorsCount">0 / 7</strong><div class="progress-track"><span id="progressBar"></span></div></article>
+        <article class="stat-card"><span class="stat-label" data-i18n="examResults">Имтихан нәтийжелери</span><strong class="stat-number" id="examCount">0 / 7</strong><small data-i18n="examHint">Ҳәзирше нәтийже жоқ</small></article>
+      </div>
+      <p id="saveMessage" class="save-message" aria-live="polite"></p>
+    </section>
+
+    <section class="doors-section" id="doors">
+      <div class="section-heading">
+        <div><span class="eyebrow" data-i18n="yourPath">YOUR TRAINING PATH</span><h2 data-i18n="sevenDoors">7 есик — 7 басқыш</h2></div>
+        <p class="section-note" data-i18n="doorHint">Ҳәр бир басқышта билим, практика ҳәм имтихан.</p>
+      </div>
+      <div id="doorGrid" class="door-grid"></div>
+    </section>
+
+    <section class="principles">
+      <div><span class="principle-icon">◎</span><h3 data-i18n="riskTitle">Тәўекелди басқарыў</h3><p data-i18n="riskText">Ҳәр бир мәмиле алдында тәўекелди есапла.</p></div>
+      <div><span class="principle-icon">✦</span><h3 data-i18n="learnTitle">Үйрениў ҳәм практика</h3><p data-i18n="learnText">Теорияны тапсырмалар менен беккемле.</p></div>
+      <div><span class="principle-icon">↗</span><h3 data-i18n="trackTitle">Өсиўди бақлаў</h3><p data-i18n="trackText">Өз нәтийжелеріңди ҳәм тәртибиңди бақла.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">2X</span><span>CHALLENGE</span></a><p data-i18n="footer">Тәртип — ең үлкен артықшылық.</p><small>© <span id="year"></span> 2X CHALLENGE</small></footer>
+
+  <dialog id="authDialog" class="auth-dialog">
+    <form method="dialog" class="dialog-close"><button class="close-button" aria-label="Close">×</button></form>
+    <div class="auth-heading"><span class="brand-mark">2X</span><h2 id="authTitle">Кириў</h2><p id="authSubtitle">Email ямаса username арқалы кириң.</p></div>
+    <form id="authForm">
+      <label id="nameField" class="form-field hidden"><span data-i18n="fullName">Аты-жөни</span><input id="fullName" autocomplete="name"></label>
+      <label id="usernameField" class="form-field hidden"><span data-i18n="username">Username</span><input id="username" autocomplete="username" minlength="3" maxlength="24"></label>
+      <label class="form-field"><span data-i18n="emailOrUser">Email ямаса username</span><input id="identity" autocomplete="username" required></label>
+      <label class="form-field"><span data-i18n="password">Қупыя сөз</span><input id="password" type="password" minlength="8" autocomplete="current-password" required></label>
+      <button id="authSubmit" class="button button-primary button-full" type="submit">Кириў</button>
+      <button id="switchAuth" class="text-button" type="button">Аккаунтыңыз жоқ па? Тиркелиң</button>
+      <p id="authMessage" class="form-message" aria-live="polite"></p>
+    </form>
+    <p class="auth-note" data-i18n="authNote">Email менен тастыйықлаў талап етиледи. Пароль Supabase арқалы қәўипсиз сақланады.</p>
+  </dialog>
+
+  <dialog id="doorDialog" class="door-dialog">
+    <form method="dialog" class="dialog-close"><button class="close-button" aria-label="Close">×</button></form>
+    <div id="doorDetail"></div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
